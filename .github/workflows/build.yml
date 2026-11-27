@@ -25,6 +25,9 @@ jobs:
           mkdir -p ~/twrp && cd ~/twrp
           repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
           repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
+          # version string 3.7.1_12.0 instead of 3.7.1_12-<device version>
+          sed -i 's|"-$(TW_DEVICE_VERSION)"|".$(TW_DEVICE_VERSION)"|' bootable/recovery/Android.mk
+          grep -q '".$(TW_DEVICE_VERSION)"' bootable/recovery/Android.mk || { echo "ERROR: version patch did not apply"; exit 1; }
           [ -d external/busybox ] || git clone --depth 1 -b android-12.1 https://github.com/TeamWin/android_external_busybox external/busybox || true
       - name: Checkout device tree
         uses: actions/checkout@v4
