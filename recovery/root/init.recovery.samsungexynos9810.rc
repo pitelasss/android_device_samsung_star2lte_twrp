@@ -1,0 +1,40 @@
+on fs
+    wait /dev/block/platform/11120000.ufs
+    symlink /dev/block/platform/11120000.ufs /dev/block/bootdevice
+
+on boot
+    start health-hal-2-1
+
+service otg-detect /system/bin/sh /system/bin/otg-detect.sh
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    disabled
+
+on boot
+    start otg-detect
+
+# Charging LED (red while charging, green when full)
+service led-charge /system/bin/sh /system/bin/led-charge.sh
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    disabled
+
+on boot
+    start led-charge
+
+on shutdown
+    stop led-charge
+    write /sys/class/sec/led/led_pattern 0
+
+# Reopen the touchscreen once sec_ts is ready (fix for replacement panels)
+service tsp-reopen /system/bin/sh /system/bin/tsp-reopen.sh
+    user root
+    group root
+    seclabel u:r:recovery:s0
+    oneshot
+    disabled
+
+on boot
+    start tsp-reopen
