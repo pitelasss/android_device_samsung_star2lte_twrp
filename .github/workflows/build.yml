@@ -25,9 +25,6 @@ jobs:
           mkdir -p ~/twrp && cd ~/twrp
           repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
           repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
-          # version string 3.7.1_12.0 instead of 3.7.1_12-<device version>
-          sed -i 's|"-$(TW_DEVICE_VERSION)"|".$(TW_DEVICE_VERSION)"|' bootable/recovery/Android.mk
-          grep -q '".$(TW_DEVICE_VERSION)"' bootable/recovery/Android.mk || { echo "ERROR: version patch did not apply"; exit 1; }
           [ -d external/busybox ] || git clone --depth 1 -b android-12.1 https://github.com/TeamWin/android_external_busybox external/busybox || true
       - name: Checkout device tree
         uses: actions/checkout@v4
@@ -53,9 +50,11 @@ jobs:
           D=device/samsung/star2lte
           mkdir -p $GITHUB_WORKSPACE/out && cd $GITHUB_WORKSPACE/out
           for V in F N; do
+            [ $V = F ] && NAME=twrp-3.7.1_12-0-star2lte || NAME=twrp-3.7.1_12-0-star2ltekor
             python3 ~/twrp/$D/twrp_repack.py ~/twrp/$IMG ~/twrp/$D/prebuilt/$V/Image ~/twrp/$D/prebuilt/$V/dtb.img recovery-$V.img ""
+            cp recovery-$V.img $NAME.img
             cp recovery-$V.img recovery.img
-            tar -H ustar -cf TWRP-star2lte-$V.tar recovery.img
+            tar -H ustar -cf $NAME.img.tar recovery.img
             rm recovery.img
           done
           ls -l
@@ -66,9 +65,9 @@ jobs:
           sed "s/@BUILD@/#${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7}) $(date -u +%Y-%m-%d)/" $GITHUB_WORKSPACE/device-tree/installer/update-binary > z/META-INF/com/google/android/update-binary
           echo "# TWRP installer: see update-binary" > z/META-INF/com/google/android/updater-script
           cp recovery-F.img recovery-N.img z/
-          (cd z && sha256sum recovery-F.img > recovery-F.img.sha256 && sha256sum recovery-N.img > recovery-N.img.sha256 && zip -qr -X ../TWRP-star2lte.zip .)
+          (cd z && sha256sum recovery-F.img > recovery-F.img.sha256 && sha256sum recovery-N.img > recovery-N.img.sha256 && zip -qr -X ../twrp-3.7.1_12-0-star2lte.zip .)
           rm -rf z
-          unzip -l TWRP-star2lte.zip
+          unzip -l twrp-3.7.1_12-0-star2lte.zip
       - name: Collect log
         if: always()
         run: |
@@ -84,8 +83,8 @@ jobs:
         if: success()
         run: |
           mkdir -p $GITHUB_WORKSPACE/pub && cd $GITHUB_WORKSPACE/pub
-          cp $GITHUB_WORKSPACE/out/TWRP-star2lte.zip $GITHUB_WORKSPACE/out/TWRP-star2lte-F.tar $GITHUB_WORKSPACE/out/TWRP-star2lte-N.tar .
-          sha256sum TWRP-star2lte.zip TWRP-star2lte-F.tar TWRP-star2lte-N.tar > SHA256SUMS
+          cp $GITHUB_WORKSPACE/out/twrp-*.zip $GITHUB_WORKSPACE/out/twrp-*.img $GITHUB_WORKSPACE/out/twrp-*.img.tar .
+          sha256sum twrp-* > SHA256SUMS
           git init -q -b builds
           git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "build ${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7})"

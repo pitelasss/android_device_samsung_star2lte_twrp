@@ -49,7 +49,7 @@ TW_HAS_DOWNLOAD_MODE := true
 TW_NO_REBOOT_BOOTLOADER := true
 TW_USE_BUSYBOX := true
 TW_EXCLUDE_TWRPAPP := true
-# Shown as 3.7.1_12.0 (the workflow makes TWRP join this with "." instead of "-")
+# Shown as 3.7.1_12-0
 TW_DEVICE_VERSION := 0
 
 ALLOW_MISSING_DEPENDENCIES := true
