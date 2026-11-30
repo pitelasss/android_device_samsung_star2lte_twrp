@@ -6,7 +6,7 @@ the matching kernel and DTB for each model.
 
 ## Kernel
 
-`prebuilt/F` (G965F) and `prebuilt/N` (G965N): DS-ACK V1.15 kernel, permissive
+`prebuilt/F` (G965F) and `prebuilt/N` (G965N): DS-ACK V1.11 kernel, permissive (sec_debug, /proc/last_kmsg)
 (recovery only; the ROM keeps its own kernel).
 
 ## Build

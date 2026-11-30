@@ -21,7 +21,7 @@ TARGET_BOOTLOADER_BOARD_NAME := universal9810
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_RADIOIMAGE := true
 
-# Kernel (prebuilt DS-ACK V1.15, permissive). The build uses the F kernel;
+# Kernel (prebuilt DS-ACK V1.11, permissive, sec_debug last_kmsg). The build uses the F kernel;
 # the workflow repacks the image twice: prebuilt/F (G965F) and prebuilt/N (G965N).
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/F/Image
 BOARD_KERNEL_IMAGE_NAME := Image
