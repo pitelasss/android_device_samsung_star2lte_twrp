@@ -52,7 +52,7 @@ jobs:
           D=device/samsung/star2lte
           mkdir -p $GITHUB_WORKSPACE/out && cd $GITHUB_WORKSPACE/out
           for V in F N; do
-            [ $V = F ] && NAME=twrp-3.7.1_12-0-star2lte || NAME=twrp-3.7.1_12-0-star2ltekor
+            [ $V = F ] && NAME=twrp-3.7.1_12-0-DR-star2lte || NAME=twrp-3.7.1_12-0-DR-star2ltekor
             python3 ~/twrp/$D/twrp_repack.py ~/twrp/$IMG ~/twrp/$D/prebuilt/$V/Image ~/twrp/$D/prebuilt/$V/dtb.img recovery-$V.img ""
             cp recovery-$V.img $NAME.img
             cp recovery-$V.img recovery.img
@@ -67,9 +67,9 @@ jobs:
           sed "s/@BUILD@/#${GITHUB_RUN_NUMBER} (${GITHUB_SHA::7}) $(date -u +%Y-%m-%d)/" $GITHUB_WORKSPACE/device-tree/installer/update-binary > z/META-INF/com/google/android/update-binary
           echo "# TWRP installer: see update-binary" > z/META-INF/com/google/android/updater-script
           cp recovery-F.img recovery-N.img z/
-          (cd z && sha256sum recovery-F.img > recovery-F.img.sha256 && sha256sum recovery-N.img > recovery-N.img.sha256 && zip -qr -X ../twrp-3.7.1_12-0-star2lte.zip .)
+          (cd z && sha256sum recovery-F.img > recovery-F.img.sha256 && sha256sum recovery-N.img > recovery-N.img.sha256 && zip -qr -X ../twrp-3.7.1_12-0-DR-star2lte.zip .)
           rm -rf z
-          unzip -l twrp-3.7.1_12-0-star2lte.zip
+          unzip -l twrp-3.7.1_12-0-DR-star2lte.zip
       - name: Collect log
         if: always()
         run: |

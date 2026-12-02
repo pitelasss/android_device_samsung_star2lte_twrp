@@ -16,10 +16,10 @@ minimal manifest, builds `recoveryimage`, repacks it into the Samsung 9810
 format with `twrp_repack.py` (DTBH in the dt slot + SEANDROIDENFORCE) and
 publishes to the `builds` branch:
 
-- `twrp-3.7.1_12-0-star2lte.zip` - flash from any TWRP/OrangeFox; picks the F or N image
+- `twrp-3.7.1_12-0-DR-star2lte.zip` - flash from any TWRP/OrangeFox; picks the F or N image
   from the bootloader name and checks it before and after flashing.
-- `twrp-3.7.1_12-0-star2lte.img` / `.img.tar` - image / Odin (AP) for the G965F.
-- `twrp-3.7.1_12-0-star2ltekor.img` / `.img.tar` - image / Odin (AP) for the G965N.
+- `twrp-3.7.1_12-0-DR-star2lte.img` / `.img.tar` - image / Odin (AP) for the G965F.
+- `twrp-3.7.1_12-0-DR-star2ltekor.img` / `.img.tar` - image / Odin (AP) for the G965N.
 
 Local build:
 
