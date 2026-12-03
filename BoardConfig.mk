@@ -49,6 +49,8 @@ TW_HAS_DOWNLOAD_MODE := true
 TW_NO_REBOOT_BOOTLOADER := true
 TW_USE_BUSYBOX := true
 TW_EXCLUDE_TWRPAPP := true
+# NTFS (ntfs-3g: mount, fsck, format). FAT32 and exFAT are already included.
+TW_INCLUDE_NTFS_3G := true
 # Shown as 3.7.1_12-0-DR (DuhanROM)
 TW_DEVICE_VERSION := 0-DR
 

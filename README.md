@@ -4,6 +4,10 @@ TWRP 3.7.1_12 with zip64 support (flashes ROM zips larger than 4 GB).
 One device tree for both variants: the image is built once and repacked with
 the matching kernel and DTB for each model.
 
+## Storage
+
+MicroSD and USB-OTG can be formatted as FAT32, exFAT or NTFS (Wipe > Advanced Wipe > select the storage > Repair or Change File System > Change File System). NTFS drives can also be mounted.
+
 ## Kernel
 
 `prebuilt/F` (G965F) and `prebuilt/N` (G965N): DS-ACK V1.11 kernel, permissive (sec_debug, /proc/last_kmsg)
