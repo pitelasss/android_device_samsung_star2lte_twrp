@@ -6,7 +6,7 @@ the matching kernel and DTB for each model.
 
 ## Storage
 
-MicroSD and USB-OTG can be formatted as FAT32, exFAT or NTFS (Wipe > Advanced Wipe > select the storage > Repair or Change File System > Change File System). NTFS drives can also be mounted.
+MicroSD and USB-OTG can be formatted as FAT32, exFAT or NTFS (Wipe > Advanced Wipe > select the storage > Repair or Change File System > Change File System). NTFS drives can also be mounted. The NTFS button is added to the Change File System page by tools/patch_ntfs.py (only for removable storage), and NTFS formatting is a quick format.
 
 ## Kernel
 

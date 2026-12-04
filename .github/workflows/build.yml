@@ -32,6 +32,8 @@ jobs:
           path: device-tree
       - name: Patch minuitwrp and gui (tap to wake)
         run: python3 device-tree/tools/patch_events.py ~/twrp/bootable/recovery/minuitwrp/events.cpp device-tree/BoardConfig.mk ~/twrp/bootable/recovery/gui/gui.cpp
+      - name: Patch gui (NTFS button, quick NTFS format)
+        run: python3 device-tree/tools/patch_ntfs.py ~/twrp/bootable/recovery
       - name: Build
         run: |
           mkdir -p ~/twrp/device/samsung
