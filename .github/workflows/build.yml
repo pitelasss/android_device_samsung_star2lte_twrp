@@ -34,6 +34,8 @@ jobs:
         run: python3 device-tree/tools/patch_events.py ~/twrp/bootable/recovery/minuitwrp/events.cpp device-tree/BoardConfig.mk ~/twrp/bootable/recovery/gui/gui.cpp
       - name: Patch gui (NTFS button, quick NTFS format)
         run: python3 device-tree/tools/patch_ntfs.py ~/twrp/bootable/recovery
+      - name: Patch MTP (files larger than 4 GiB)
+        run: python3 device-tree/tools/patch_mtp.py ~/twrp/bootable/recovery
       - name: Build
         run: |
           mkdir -p ~/twrp/device/samsung

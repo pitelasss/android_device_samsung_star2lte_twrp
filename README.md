@@ -8,6 +8,13 @@ the matching kernel and DTB for each model.
 
 MicroSD and USB-OTG can be formatted as FAT32, exFAT or NTFS (Wipe > Advanced Wipe > select the storage > Repair or Change File System > Change File System). NTFS drives can also be mounted. The NTFS button is added to the Change File System page by tools/patch_ntfs.py (only for removable storage), and NTFS formatting is a quick format.
 
+## MTP
+
+Files larger than 4 GiB can be copied to the phone over MTP. TWRP's FunctionFS
+MTP handle wrote the last chunk of such files at full chunk size, so big ROM zips
+copied over MTP ended up to 3 MiB larger and corrupted; `tools/patch_mtp.py`
+fixes it during the build.
+
 ## Kernel
 
 `prebuilt/F` (G965F) and `prebuilt/N` (G965N): DS-ACK V1.11 kernel, permissive (sec_debug, /proc/last_kmsg)
