@@ -51,6 +51,9 @@ TW_USE_BUSYBOX := true
 TW_EXCLUDE_TWRPAPP := true
 # NTFS (ntfs-3g: mount, fsck, format). FAT32 and exFAT are already included.
 TW_INCLUDE_NTFS_3G := true
+# Backup encryption (password, Backup > Options). TWRP 12.1's check is inverted:
+# unset = no encryption, any value other than "true" (here "false") = encryption included.
+TW_EXCLUDE_ENCRYPTED_BACKUPS := false
 # Shown as 3.7.1_12-0-DR (DuhanROM)
 TW_DEVICE_VERSION := 0-DR
 
