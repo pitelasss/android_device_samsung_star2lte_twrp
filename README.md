@@ -8,6 +8,13 @@ the matching kernel and DTB for each model.
 
 MicroSD and USB-OTG can be formatted as FAT32, exFAT or NTFS (Wipe > Advanced Wipe > select the storage > Repair or Change File System > Change File System). NTFS drives can also be mounted. The NTFS button is added to the Change File System page by tools/patch_ntfs.py (only for removable storage), and NTFS formatting is a quick format.
 
+## TWRP folder
+
+Advanced > Change TWRP folder renames the TWRP folder on the internal storage.
+Stock TWRP only lists it after decrypting /data, so it never showed on ROMs
+that don't encrypt /data; `tools/patch_folder.py` also lists it when /data is
+not encrypted.
+
 ## MTP
 
 Files larger than 4 GiB can be copied to the phone over MTP. TWRP's FunctionFS
